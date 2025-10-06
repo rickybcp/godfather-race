@@ -202,24 +202,22 @@ export default function GodfatherRace() {
                 <p className="text-gray-600 mt-1">Congratulations to the winners!</p>
               </div>
 
-              <div className="podium-enter overflow-x-auto no-scrollbar">
-                <div className="min-w-max flex gap-4 sm:gap-6">
-                  {winners.slice(0, 3).map((winner, i) => (
-                    <div key={winner.name} className="w-[220px] sm:w-[260px] rounded-2xl p-5 shadow-xl border-2 bg-gradient-to-br from-white to-slate-50 relative" style={{ borderColor: winner.color }}>
-                      <div className="absolute -top-3 -left-3 h-8 px-3 rounded-full text-white text-sm font-bold flex items-center shadow" style={{ background: `linear-gradient(135deg, ${winner.color}, #111827)` }}>
-                        #{i + 1}
-                      </div>
-                      <div className="text-5xl sm:text-6xl font-black text-gray-800 leading-none">{i + 1}</div>
-                      <div className="mt-3 text-xl font-extrabold text-gray-900" style={{ fontFamily: 'Outfit, Inter, system-ui' }}>
-                        {winner.name}
-                      </div>
+              <div className="podium-enter grid grid-cols-4 gap-2 sm:gap-6">
+                {winners.slice(0, 3).map((winner, i) => (
+                  <div key={winner.name} className="rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-xl border-2 bg-gradient-to-br from-white to-slate-50 relative w-full" style={{ borderColor: winner.color }}>
+                    <div className="absolute -top-2 -left-2 h-6 sm:h-8 px-2 sm:px-3 rounded-full text-white text-xs sm:text-sm font-bold flex items-center shadow" style={{ background: `linear-gradient(135deg, ${winner.color}, #111827)` }}>
+                      #{i + 1}
                     </div>
-                  ))}
-
-                  {/* Fourth tile with a subtle question mark */}
-                  <div className="w-[220px] sm:w-[260px] rounded-2xl p-5 shadow-xl border-2 bg-gradient-to-br from-indigo-50 via-fuchsia-50 to-pink-50 border-indigo-200 flex flex-col justify-center">
-                    <div className="text-5xl sm:text-6xl font-black text-indigo-700 text-center leading-none">?</div>
+                    <div className="text-3xl sm:text-6xl font-black text-gray-800 leading-none">{i + 1}</div>
+                    <div className="mt-2 sm:mt-3 text-sm sm:text-xl font-extrabold text-gray-900" style={{ fontFamily: 'Outfit, Inter, system-ui' }}>
+                      {winner.name}
+                    </div>
                   </div>
+                ))}
+
+                {/* Fourth tile with a subtle question mark */}
+                <div className="rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-xl border-2 bg-gradient-to-br from-indigo-50 via-fuchsia-50 to-pink-50 border-indigo-200 flex flex-col justify-center w-full">
+                  <div className="text-3xl sm:text-6xl font-black text-indigo-700 text-center leading-none">?</div>
                 </div>
               </div>
 
